@@ -1,54 +1,144 @@
-# sv
+# Cut Tracker
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A local dashboard for a long weight cut. It answers three questions at a glance: how far along the goal you are, whether you are keeping your calorie deficit, and whether you are eating enough protein and fibre while you lose.
 
-## Creating a project
+The site runs on your own computer and reads plain files from a folder you choose (iCloud Drive by default). Your data never goes into this repository.
 
-If you're seeing this, you've probably already done this step. Congrats!
+## What it shows
 
-```sh
-# create a new project
-npx sv create my-app
-```
+- **Path to the goal:** kilograms lost, progress against the plan, the next milestone and a forecast at your current pace.
+- **Deficit streak:** days in a row with a deficit. One slip a week is forgiven, so a single bad day does not wipe out a month.
+- **Weight and plan:** a daily weight estimate. Each weigh-in resets the line, and between weigh-ins it moves by the logged deficit (7,700 kcal per kg), so it works with a scale you use every few months.
+- **Deficit by day:** a calendar of months, one square per day.
+- **Protein and fibre:** how often you hit your daily targets over the last four weeks.
+- **Total deficit** and **recent weeks**.
+- **Settings:** goal by date or by pace (with a 0.5–1% of body weight per week "green zone"), daily targets, data folder and language.
+- **First launch:** a three-step setup when there is no `settings.json` yet.
 
-To recreate this project with the same configuration:
+The interface is in English, or in Russian when the browser asks for Russian. You can pin a language in Settings.
 
-```sh
-# recreate this project
-npx sv@1.10.0 create --template minimal --types ts --add prettier eslint vitest="usages:unit" sveltekit-adapter="adapter:node" --install npm app
-```
+## Quick start
 
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
+Requires Node.js 22.18 or newer.
 
 ```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+git clone https://github.com/BulatNsbln/cut-tracker.git
+cd cut-tracker
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+`npm run dev` generates about six months of demo data in `./demo-data` (ignored by git) and opens the dashboard on it at http://localhost:5173.
 
-To create a production version of your app:
+### With your own data
 
 ```sh
 npm run build
+npm start          # http://localhost:3000
 ```
 
-You can preview the production build with `npm run preview`.
+By default the site reads `~/Library/Mobile Documents/com~apple~CloudDocs/Cut Tracker`, which is the **Cut Tracker** folder in iCloud Drive. To use another folder, copy `.env.example` to `.env` and set `DATA_DIR`, or pass it inline:
+
+```sh
+DATA_DIR=~/Documents/cut-data npm start
+DATA_DIR=~/Documents/cut-data npm run dev:data   # dev server on real data
+```
+
+If the folder has no `settings.json`, the site opens the first-launch setup and creates it.
+
+## Data folder
+
+```
+Cut Tracker/
+├── settings.json        goal history, daily targets, language (the site writes it)
+├── weights.csv          weigh-ins (the site appends to it)
+├── food/
+│   └── 2026-12-15.json  one file per day from the food diary
+└── health/
+    └── 2026-12-15.json  one file per day from Apple Health
+```
+
+**`food/YYYY-MM-DD.json`**: the day's totals. `protein`, `fiber`, `fibre` and `calories` are accepted as aliases, and the date can come from the file name.
+
+```json
+{ "date": "2026-12-15", "kcal": 1850, "proteinG": 118, "fiberG": 24 }
+```
+
+**`health/YYYY-MM-DD.json`**: energy burned. When `totalKcal` is missing it is `activeKcal + basalKcal`. On days without a health file the site uses the average of the last 14 known days.
+
+```json
+{ "date": "2026-12-15", "activeKcal": 520, "basalKcal": 1840, "steps": 9300 }
+```
+
+**`weights.csv`**: `date,weight_kg,waist_cm`. The header is optional, waist is optional, and `;` with decimal commas also works.
+
+```csv
+date,weight_kg,waist_cm
+2026-06-11,99.2,104
+2026-10-15,92.0,
+```
+
+**`settings.json`**: edit it in Settings, or by hand while the site is stopped.
+
+```json
+{
+	"version": 1,
+	"goals": [
+		{
+			"from": "2026-06-11",
+			"startWeightKg": 99,
+			"targetWeightKg": 73,
+			"targetDate": "2027-07-13",
+			"mode": "date"
+		}
+	],
+	"targets": {
+		"proteinG": { "mode": "recommended", "value": 115 },
+		"fiberG": { "mode": "recommended", "value": 23 },
+		"greenDayKcal": { "mode": "recommended", "value": 300 }
+	},
+	"locale": "auto"
+}
+```
+
+A new goal is appended with today's date, so the plan line changes from that day on and the past stays as it was. Recommended targets are 1.6 g of protein per kg of goal weight and 14 g of fibre per 1,000 kcal eaten.
+
+How daily food totals get from the food diary into `food/` is still being decided. Any tool that writes one JSON file per day in the format above will work.
+
+## Stack
+
+- [SvelteKit](https://svelte.dev/docs/kit) with Svelte 5 runes and TypeScript, scaffolded with the official [`sv create`](https://github.com/sveltejs/cli) (minimal template with ESLint, Prettier, Vitest and `adapter-node`).
+- [Feature-Sliced Design](https://feature-sliced.design), checked by [Steiger](https://github.com/feature-sliced/steiger).
+- No database and no client-side storage: SvelteKit server loads and form actions read and write the data folder.
+
+### Structure
+
+```
+src/
+├── routes/      SvelteKit routes, kept thin: they call page loads and actions
+├── app/         global styles, favicon
+├── pages/       dashboard, settings, welcome (UI + server load/actions)
+├── widgets/     dashboard cards: goal progress, streak, weight chart, calendar…
+├── features/    log a weigh-in, set a goal, set targets, switch language
+├── entities/    profile (settings, goals, targets), day-log (food + health), weigh-in
+└── shared/      date and number helpers, i18n, data-folder access, UI kit
+```
+
+Each slice exposes `index.ts` for code that can run anywhere and `index.server.ts` for server-only code. Imports go through aliases in `package.json` (`#entities/profile`, `#entities/profile/server`, …).
+
+### Scripts
+
+| Script              | What it does                             |
+| ------------------- | ---------------------------------------- |
+| `npm run dev`       | Dev server on demo data                  |
+| `npm run dev:data`  | Dev server on `DATA_DIR` or iCloud       |
+| `npm run build`     | Production build into `build/`           |
+| `npm start`         | Run the build (reads `.env` if present)  |
+| `npm run demo-data` | Regenerate `./demo-data`                 |
+| `npm run check`     | Type check (svelte-check)                |
+| `npm run lint`      | Prettier, ESLint and Steiger (FSD rules) |
+| `npm test`          | Unit tests (Vitest)                      |
+
+## Contributing
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org): `feat(dashboard): …`, `fix(settings): …`, `chore: …`. Run `npm run check && npm run lint && npm test` before pushing.
