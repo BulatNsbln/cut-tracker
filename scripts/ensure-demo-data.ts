@@ -1,4 +1,4 @@
-/** Before `npm run dev`: makes demo data when it is missing or more than a week old. */
+/** Before `pnpm dev`: makes demo data when it is missing or more than a week old. */
 import { readdir } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';

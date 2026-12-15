@@ -19,29 +19,29 @@ The interface is in English, or in Russian when the browser asks for Russian. Yo
 
 ## Quick start
 
-Requires Node.js 22.18 or newer.
+Requires Node.js 22.18 or newer and [pnpm](https://pnpm.io) (`corepack enable` picks up the version pinned in `package.json`).
 
 ```sh
 git clone https://github.com/BulatNsbln/cut-tracker.git
 cd cut-tracker
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-`npm run dev` generates about six months of demo data in `./demo-data` (ignored by git) and opens the dashboard on it at http://localhost:5173.
+`pnpm dev` generates about six months of demo data in `./demo-data` (ignored by git) and opens the dashboard on it at http://localhost:5173.
 
 ### With your own data
 
 ```sh
-npm run build
-npm start          # http://localhost:3000
+pnpm build
+pnpm start          # http://localhost:3000
 ```
 
 By default the site reads `~/Library/Mobile Documents/com~apple~CloudDocs/Cut Tracker`, which is the **Cut Tracker** folder in iCloud Drive. To use another folder, copy `.env.example` to `.env` and set `DATA_DIR`, or pass it inline:
 
 ```sh
-DATA_DIR=~/Documents/cut-data npm start
-DATA_DIR=~/Documents/cut-data npm run dev:data   # dev server on real data
+DATA_DIR=~/Documents/cut-data pnpm start
+DATA_DIR=~/Documents/cut-data pnpm dev:data   # dev server on real data
 ```
 
 If the folder has no `settings.json`, the site opens the first-launch setup and creates it.
@@ -128,17 +128,17 @@ Each slice exposes `index.ts` for code that can run anywhere and `index.server.t
 
 ### Scripts
 
-| Script              | What it does                             |
-| ------------------- | ---------------------------------------- |
-| `npm run dev`       | Dev server on demo data                  |
-| `npm run dev:data`  | Dev server on `DATA_DIR` or iCloud       |
-| `npm run build`     | Production build into `build/`           |
-| `npm start`         | Run the build (reads `.env` if present)  |
-| `npm run demo-data` | Regenerate `./demo-data`                 |
-| `npm run check`     | Type check (svelte-check)                |
-| `npm run lint`      | Prettier, ESLint and Steiger (FSD rules) |
-| `npm test`          | Unit tests (Vitest)                      |
+| Script           | What it does                             |
+| ---------------- | ---------------------------------------- |
+| `pnpm dev`       | Dev server on demo data                  |
+| `pnpm dev:data`  | Dev server on `DATA_DIR` or iCloud       |
+| `pnpm build`     | Production build into `build/`           |
+| `pnpm start`     | Run the build (reads `.env` if present)  |
+| `pnpm demo-data` | Regenerate `./demo-data`                 |
+| `pnpm check`     | Type check (svelte-check)                |
+| `pnpm lint`      | Prettier, ESLint and Steiger (FSD rules) |
+| `pnpm test`      | Unit tests (Vitest)                      |
 
 ## Contributing
 
-Commits follow [Conventional Commits](https://www.conventionalcommits.org): `feat(dashboard): …`, `fix(settings): …`, `chore: …`. Run `npm run check && npm run lint && npm test` before pushing.
+Commits follow [Conventional Commits](https://www.conventionalcommits.org): `feat(dashboard): …`, `fix(settings): …`, `chore: …`. Run `pnpm check && pnpm lint && pnpm test` before pushing.
