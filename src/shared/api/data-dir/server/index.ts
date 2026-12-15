@@ -2,19 +2,24 @@ import { mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import path from 'node:path';
 
+/** Default data folder, relative to where the app is started (the project root). Git ignores it. */
+export const DEFAULT_DATA_DIR = 'data';
+
 /**
- * Where the data lives. Code and data stay apart: the repository never holds personal files.
- * `DATA_DIR` wins; otherwise an iCloud Drive folder on macOS.
+ * Where the data lives: `./data` in the project, or `DATA_DIR` when set.
+ * The folder is ignored by git, so personal files never reach the repository.
  */
 export function dataDir(): string {
 	const fromEnv = process.env.DATA_DIR?.trim();
-	if (fromEnv) return path.resolve(fromEnv.replace(/^~(?=$|\/)/, homedir()));
-	return path.join(homedir(), 'Library', 'Mobile Documents', 'com~apple~CloudDocs', 'Cut Tracker');
+	const dir = fromEnv ? fromEnv.replace(/^~(?=$|\/)/, homedir()) : DEFAULT_DATA_DIR;
+	return path.resolve(dir);
 }
 
-/** A path inside the data folder, shortened with `~` for display. */
+/** A path inside the data folder for display: relative to the project, or shortened with `~`. */
 export function displayPath(...parts: string[]): string {
 	const full = path.join(dataDir(), ...parts);
+	const cwd = process.cwd();
+	if (full === cwd || full.startsWith(cwd + path.sep)) return `.${full.slice(cwd.length)}`;
 	const home = homedir();
 	return full.startsWith(home) ? `~${full.slice(home.length)}` : full;
 }
@@ -52,7 +57,7 @@ export async function listFiles(dir: string, extension: string): Promise<string[
 	}
 }
 
-/** Writes through a temporary file, so iCloud never syncs a half-written file. */
+/** Writes through a temporary file, so a reader never sees a half-written file. */
 export async function writeAtomic(file: string, content: string): Promise<void> {
 	await mkdir(path.dirname(file), { recursive: true });
 	const tmp = path.join(path.dirname(file), `.${path.basename(file)}.${process.pid}.tmp`);
