@@ -2,7 +2,7 @@
 
 A local dashboard for a long weight cut. It answers three questions at a glance: how far along the goal you are, whether you are keeping your calorie deficit, and whether you are eating enough protein and fibre while you lose.
 
-The site runs on your own computer and reads plain files from a folder you choose (iCloud Drive by default). Your data never goes into this repository.
+The site runs on your own computer and reads plain files from the `data/` folder in the project. Git ignores that folder, so your data never goes into the repository.
 
 ## What it shows
 
@@ -37,7 +37,7 @@ pnpm build
 pnpm start          # http://localhost:3000
 ```
 
-By default the site reads `~/Library/Mobile Documents/com~apple~CloudDocs/Cut Tracker`, which is the **Cut Tracker** folder in iCloud Drive. To use another folder, copy `.env.example` to `.env` and set `DATA_DIR`, or pass it inline:
+By default the site reads `data/` in the project root. It is listed in `.gitignore`, so nothing in it is committed. To use another folder, copy `.env.example` to `.env` and set `DATA_DIR`, or pass it inline:
 
 ```sh
 DATA_DIR=~/Documents/cut-data pnpm start
@@ -46,10 +46,12 @@ DATA_DIR=~/Documents/cut-data pnpm dev:data   # dev server on real data
 
 If the folder has no `settings.json`, the site opens the first-launch setup and creates it.
 
+`pnpm start` serves on http://localhost:3000. Set `PORT` to change the port, and `ORIGIN` if you open the site from another address (for example another device on your network), or forms will be rejected.
+
 ## Data folder
 
 ```
-Cut Tracker/
+data/
 ├── settings.json        goal history, daily targets, language (the site writes it)
 ├── weights.csv          weigh-ins (the site appends to it)
 ├── food/
@@ -131,7 +133,7 @@ Each slice exposes `index.ts` for code that can run anywhere and `index.server.t
 | Script           | What it does                             |
 | ---------------- | ---------------------------------------- |
 | `pnpm dev`       | Dev server on demo data                  |
-| `pnpm dev:data`  | Dev server on `DATA_DIR` or iCloud       |
+| `pnpm dev:data`  | Dev server on `./data` or `DATA_DIR`     |
 | `pnpm build`     | Production build into `build/`           |
 | `pnpm start`     | Run the build (reads `.env` if present)  |
 | `pnpm demo-data` | Regenerate `./demo-data`                 |

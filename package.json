@@ -20,7 +20,7 @@
 		"dev:data": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
-		"start": "node --env-file-if-exists=.env build",
+		"start": "node --env-file-if-exists=.env scripts/start.ts",
 		"demo-data": "node scripts/make-demo-data.ts",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
