@@ -4,23 +4,36 @@
 	"private": true,
 	"type": "module",
 	"imports": {
-		"#lib": "./src/lib/index.js",
-		"#lib/*": "./src/lib/*"
+		"#app/*": "./src/app/*",
+		"#pages/*/server": "./src/pages/*/index.server.ts",
+		"#pages/*": "./src/pages/*/index.ts",
+		"#widgets/*": "./src/widgets/*/index.ts",
+		"#features/*/server": "./src/features/*/index.server.ts",
+		"#features/*": "./src/features/*/index.ts",
+		"#entities/*/server": "./src/entities/*/index.server.ts",
+		"#entities/*": "./src/entities/*/index.ts",
+		"#shared/*/server": "./src/shared/*/index.server.ts",
+		"#shared/*": "./src/shared/*/index.ts"
 	},
 	"scripts": {
-		"dev": "vite dev",
+		"dev": "node scripts/ensure-demo-data.ts && DATA_DIR=${DATA_DIR:-./demo-data} vite dev",
+		"dev:data": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
+		"start": "node --env-file-if-exists=.env build",
+		"demo-data": "node scripts/make-demo-data.ts",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-		"lint": "prettier --check . && eslint .",
+		"lint": "prettier --check . && eslint . && steiger ./src",
+		"lint:fsd": "steiger ./src",
 		"format": "prettier --write .",
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
+		"@feature-sliced/steiger-plugin": "^0.8.2",
 		"@sveltejs/adapter-node": "^6.0.2",
 		"@sveltejs/kit": "^3.2.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
@@ -31,11 +44,15 @@
 		"globals": "^17.14.0",
 		"prettier": "^3.10.1",
 		"prettier-plugin-svelte": "^4.1.1",
+		"steiger": "^0.10.0",
 		"svelte": "^5.57.3",
 		"svelte-check": "^4.7.8",
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.72.2",
 		"vite": "^8.3.8",
 		"vitest": "^5.1.0"
+	},
+	"engines": {
+		"node": ">=22.18"
 	}
 }
