@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { DaySelection, DayTooltip, provideDaySelection } from '#entities/day-log';
 	import type { WeighInErrors } from '#features/log-weigh-in';
 	import { CumulativeDeficit } from '#widgets/cumulative-deficit';
 	import { DeficitCalendar } from '#widgets/deficit-calendar';
@@ -20,11 +21,22 @@
 	let { dashboard: d, dataDir, weighInResult = null }: Props = $props();
 	const i18n = useI18n();
 	const t = $derived(i18n());
+	const selection = provideDaySelection(
+		new DaySelection(() => ({ days: d.days, targets: d.targets }))
+	);
 </script>
+
+<svelte:window
+	onkeydown={(e: KeyboardEvent) => {
+		if (e.key === 'Escape') selection.clear();
+	}}
+/>
 
 <svelte:head>
 	<title>{t.m.appTitle(t.num(d.progress.goalKg))}</title>
 </svelte:head>
+
+<DayTooltip />
 
 <div class="dashboard">
 	<div class="area-progress">

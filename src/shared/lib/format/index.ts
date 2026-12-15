@@ -35,7 +35,8 @@ const DATE_OPTS = {
 	medium: { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' },
 	monthYear: { month: 'long', year: 'numeric', timeZone: 'UTC' },
 	month: { month: 'long', timeZone: 'UTC' },
-	monthShort: { month: 'short', timeZone: 'UTC' }
+	monthShort: { month: 'short', timeZone: 'UTC' },
+	weekday: { weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC' }
 } as const satisfies Record<string, Intl.DateTimeFormatOptions>;
 
 export type DateStyle = keyof typeof DATE_OPTS;
@@ -66,4 +67,14 @@ export function formatDate(iso: string, locale: Locale, style: DateStyle = 'shor
 	return style === 'month' || style === 'monthYear'
 		? clean.charAt(0).toUpperCase() + clean.slice(1)
 		: clean;
+}
+
+/** Monday-first weekday labels for calendar headers: "M T W…" in English, "пн вт ср…" in Russian. */
+export function weekdayLabels(locale: Locale): string[] {
+	const fmt = new Intl.DateTimeFormat(locale === 'ru' ? 'ru-RU' : 'en-GB', {
+		weekday: locale === 'ru' ? 'short' : 'narrow',
+		timeZone: 'UTC'
+	});
+	// 2024-01-01 was a Monday.
+	return Array.from({ length: 7 }, (_, i) => fmt.format(new Date(Date.UTC(2024, 0, 1 + i, 12))));
 }

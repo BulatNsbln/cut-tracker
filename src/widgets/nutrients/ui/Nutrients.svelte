@@ -24,8 +24,8 @@
 		<p class="muted">{t.m.nutrients.empty}</p>
 	{:else}
 		<div class="rows">
-			<NutrientRow name={t.m.nutrients.protein} series={protein} />
-			<NutrientRow name={t.m.nutrients.fiber} series={fiber} />
+			<NutrientRow name={t.m.nutrients.protein} series={protein} field="proteinG" />
+			<NutrientRow name={t.m.nutrients.fiber} series={fiber} field="fiberG" />
 		</div>
 	{/if}
 	<p class="faint note">{t.m.nutrients.note(t.num(protein.target), t.num(fiber.target))}</p>

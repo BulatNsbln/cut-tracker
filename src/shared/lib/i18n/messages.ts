@@ -71,6 +71,22 @@ export const en = {
 		note1: (n: S) => `Close: deficit under ${n} kcal. Over: ate more than burned.`,
 		note2: (n: S) => `Under each month: days with a deficit of ${n}+ kcal.`
 	},
+	day: {
+		eaten: 'Eaten',
+		burned: 'Burned',
+		estimated: 'estimate: 14-day average',
+		deficit: 'Deficit',
+		surplus: 'Surplus',
+		protein: 'Protein',
+		fiber: 'Fibre',
+		noFood: 'No food logged this day',
+		noData: 'No data for this day',
+		ofTarget: (v: S, t: S, unit: S) => `${v} of ${t} ${unit}`,
+		hint: 'Point at a day to see its numbers. Click to pin it: protein and fibre switch to that day.',
+		pinned: 'Pinned day',
+		back: 'Back to today',
+		backHint: 'Click the day again or press Esc'
+	},
 	nutrients: {
 		title: 'Protein and fibre',
 		window: 'last 4 weeks',
@@ -80,6 +96,7 @@ export const en = {
 		protein: 'Protein',
 		fiber: 'Fibre',
 		ofTarget: (v: S, t: S, date: S) => `${v} of ${t} g on ${date}`,
+		noRecordOn: (date: S) => `no record on ${date}`,
 		summary: (ok: number, n: number, avg: S) => `On target ${ok} of ${n} days · average ${avg} g`,
 		note: (p: S, f: S) => `Targets: protein ${p} g, fibre ${f} g. You can change them in Settings.`,
 		empty: 'No food logged in the last 4 weeks'
@@ -252,6 +269,22 @@ export const ru: Messages = {
 		note1: (n) => `Почти: дефицит до ${n} ккал. Перебор: еды больше, чем расход.`,
 		note2: (n) => `Под месяцем: сколько дней с дефицитом от ${n} ккал.`
 	},
+	day: {
+		eaten: 'Съедено',
+		burned: 'Потрачено',
+		estimated: 'оценка: среднее за 14 дней',
+		deficit: 'Дефицит',
+		surplus: 'Профицит',
+		protein: 'Белок',
+		fiber: 'Клетчатка',
+		noFood: 'За этот день нет записи еды',
+		noData: 'За этот день нет данных',
+		ofTarget: (v, t, unit) => `${v} из ${t} ${unit}`,
+		hint: 'Наведи на день, чтобы увидеть цифры. Нажми, чтобы закрепить: белок и клетчатка покажут этот день.',
+		pinned: 'Выбранный день',
+		back: 'Вернуться к сегодня',
+		backHint: 'Нажми на день ещё раз или Esc'
+	},
 	nutrients: {
 		title: 'Белок и клетчатка',
 		window: 'последние 4 недели',
@@ -261,6 +294,7 @@ export const ru: Messages = {
 		protein: 'Белок',
 		fiber: 'Клетчатка',
 		ofTarget: (v, t, date) => `${v} из ${t} г за ${date}`,
+		noRecordOn: (date) => `нет записи за ${date}`,
 		summary: (ok, n, avg) => `В норме ${ok} из ${n} дней · в среднем ${avg} г`,
 		note: (p, f) => `Нормы: белок ${p} г, клетчатка ${f} г. Их можно поменять в настройках.`,
 		empty: 'За 4 недели нет записей еды'

@@ -22,12 +22,7 @@
 					<th scope="row" class="muted">{t.date(week.start)}</th>
 					<td class="days">
 						{#each week.days as day (day.date)}
-							<DaySquare
-								status={day.status}
-								future={day.future}
-								size={13}
-								title={t.date(day.date)}
-							/>
+							<DaySquare status={day.status} future={day.future} size={13} date={day.date} />
 						{/each}
 					</td>
 					<td class="avg" class:good={(week.averageDeficit ?? 0) >= greenDayKcal}>

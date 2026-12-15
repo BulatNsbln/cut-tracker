@@ -87,6 +87,8 @@ export interface Dashboard {
 	asOf: IsoDate;
 	hasData: boolean;
 	targets: ResolvedTargets;
+	/** Every counted day from the goal start to `asOf`, for the day tooltip and pinned day. */
+	days: DayRecord[];
 	progress: {
 		startKg: number;
 		goalKg: number;
@@ -300,6 +302,7 @@ export function buildDashboard({
 		asOf,
 		hasData: food.some((f) => f.date >= start && f.date <= end),
 		targets,
+		days: counted,
 		progress: {
 			startKg: first.startWeightKg,
 			goalKg: goal.targetWeightKg,

@@ -31,7 +31,7 @@
 	<ol class="strip">
 		{#each p.strip as day (day.date)}
 			<li>
-				<DaySquare status={day.status} size="100%" title={t.date(day.date)} />
+				<DaySquare status={day.status} size="100%" date={day.date} />
 				{#if day.forgiven}<span class="dot" aria-hidden="true"></span>{/if}
 			</li>
 		{/each}

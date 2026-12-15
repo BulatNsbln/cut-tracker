@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { DaySquare, STATUS_COLOR, type DeficitStatus } from '#entities/day-log';
+	import { DayDetails, DaySquare, STATUS_COLOR, type DeficitStatus } from '#entities/day-log';
 	import { useI18n } from '#shared/lib/i18n';
 	import { Card } from '#shared/ui/card';
 	import { Legend } from '#shared/ui/legend';
@@ -37,14 +37,20 @@
 						: t.date(first, 'month')}
 				</h3>
 				<div class="grid">
+					{#each t.weekdays as label, w (w)}
+						<span class="wd" aria-hidden="true">{label}</span>
+					{/each}
 					{#each month.cells as cell, k (cell.date)}
-						<span style:grid-column-start={k === 0 ? month.firstWeekday + 1 : undefined}>
+						<span
+							class="cell"
+							style:grid-column-start={k === 0 ? month.firstWeekday + 1 : undefined}
+						>
 							<DaySquare
 								status={cell.status}
+								date={cell.date}
 								future={cell.future}
 								today={cell.today}
 								size="100%"
-								title={t.date(cell.date)}
 							/>
 						</span>
 					{/each}
@@ -55,6 +61,7 @@
 			</div>
 		{/each}
 	</div>
+	<DayDetails />
 	<div class="notes faint">
 		<p>{t.m.calendar.note1(n)}</p>
 		<p>{t.m.calendar.note2(n)}</p>
@@ -63,10 +70,12 @@
 
 <style>
 	.months {
+		--cell: 16px;
+		--cell-gap: 4px;
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-		gap: 18px 22px;
-		margin-top: 4px;
+		grid-template-columns: repeat(auto-fill, calc(7 * var(--cell) + 6 * var(--cell-gap)));
+		gap: 20px 28px;
+		margin: 4px 0 16px;
 	}
 
 	h3 {
@@ -81,12 +90,19 @@
 
 	.grid {
 		display: grid;
-		grid-template-columns: repeat(7, minmax(0, 13px));
-		gap: 2px;
+		grid-template-columns: repeat(7, var(--cell));
+		grid-auto-rows: var(--cell);
+		gap: var(--cell-gap);
 	}
 
-	.grid span {
-		aspect-ratio: 1;
+	.wd {
+		font-size: 9px;
+		line-height: var(--cell);
+		text-align: center;
+		color: var(--ink-3);
+	}
+
+	.cell {
 		display: flex;
 	}
 
@@ -98,6 +114,7 @@
 	}
 
 	.notes {
+		margin-top: 12px;
 		font-size: 11px;
 		display: flex;
 		flex-direction: column;

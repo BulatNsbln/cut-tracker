@@ -5,16 +5,27 @@
 		kind?: 'filled' | 'empty' | 'future';
 		size?: number | string;
 		title?: string;
+		/** Today: a thin ring. */
 		marked?: boolean;
+		/** Picked by the user: a bold ring. */
+		selected?: boolean;
 	}
 
-	let { color = null, kind = 'filled', size = 12, title, marked = false }: Props = $props();
+	let {
+		color = null,
+		kind = 'filled',
+		size = 12,
+		title,
+		marked = false,
+		selected = false
+	}: Props = $props();
 	const px = $derived(typeof size === 'number' ? `${size}px` : size);
 </script>
 
 <span
 	class="square {kind}"
 	class:marked
+	class:selected
 	style:--size={px}
 	style:--fill={color ?? 'transparent'}
 	{title}
@@ -40,11 +51,16 @@
 	}
 
 	.future {
-		background: var(--future);
+		background: var(--line);
+		opacity: 0.45;
 	}
 
 	.marked {
-		outline: 1.5px solid var(--ink);
-		outline-offset: 1.5px;
+		box-shadow: inset 0 0 0 1.5px var(--ink);
+	}
+
+	.selected {
+		outline: 2px solid var(--ink);
+		outline-offset: 2px;
 	}
 </style>

@@ -4,6 +4,7 @@ import {
 	formatNumber,
 	formatSigned,
 	plural,
+	weekdayLabels,
 	type DateStyle,
 	type Locale
 } from '../format';
@@ -31,6 +32,8 @@ export interface I18n {
 	signed: (value: number, digits?: number) => string;
 	date: (iso: string, style?: DateStyle) => string;
 	plural: (count: number, forms: readonly string[]) => string;
+	/** Monday-first short weekday labels. */
+	weekdays: string[];
 }
 
 export function createI18n(locale: Locale): I18n {
@@ -40,7 +43,8 @@ export function createI18n(locale: Locale): I18n {
 		num: (value, digits = 0) => formatNumber(value, locale, digits),
 		signed: (value, digits = 0) => formatSigned(value, locale, digits),
 		date: (iso, style = 'short') => formatDate(iso, locale, style),
-		plural: (count, forms) => plural(count, locale, forms)
+		plural: (count, forms) => plural(count, locale, forms),
+		weekdays: weekdayLabels(locale)
 	};
 }
 
