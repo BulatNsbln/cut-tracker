@@ -51,6 +51,7 @@
 								future={cell.future}
 								today={cell.today}
 								size="100%"
+								facts="energy"
 							/>
 						</span>
 					{/each}

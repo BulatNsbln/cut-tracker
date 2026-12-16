@@ -1,11 +1,20 @@
 <script lang="ts">
 	import { useI18n } from '#shared/lib/i18n';
 	import { deficitStatus, nutrientStatus, STATUS_COLOR } from '../lib/status';
-	import type { DayTargets } from '../model/selection.svelte';
+	import type { DayFactsKind, DayTargets } from '../model/selection.svelte';
 	import type { DayRecord } from '../model/types';
 
+	interface Props {
+		record: DayRecord | null;
+		targets: DayTargets;
+		/** `energy` keeps eaten, burned and deficit, `nutrients` keeps protein and fibre. */
+		show?: DayFactsKind;
+	}
+
 	/** The numbers behind one day square: what went in, what went out, protein and fibre. */
-	let { record, targets }: { record: DayRecord | null; targets: DayTargets } = $props();
+	let { record, targets, show = 'all' }: Props = $props();
+	const energy = $derived(show !== 'nutrients');
+	const nutrients = $derived(show !== 'energy');
 	const i18n = useI18n();
 	const t = $derived(i18n());
 	const kcal = $derived(t.m.units.kcal);
@@ -13,9 +22,9 @@
 
 {#if !record}
 	<p class="empty">{t.m.day.noData}</p>
-{:else if record.intakeKcal === null}
+{:else if record.intakeKcal === null || (!energy && record.proteinG === null && record.fiberG === null)}
 	<p class="empty">{t.m.day.noFood}</p>
-	{#if record.expenditureKcal !== null && record.expenditureSource === 'health'}
+	{#if energy && record.expenditureKcal !== null && record.expenditureSource === 'health'}
 		<dl>
 			<dt>{t.m.day.burned}</dt>
 			<dd>{t.num(record.expenditureKcal)} {kcal}</dd>
@@ -23,36 +32,40 @@
 	{/if}
 {:else}
 	<dl>
-		<dt>{t.m.day.eaten}</dt>
-		<dd>{t.num(record.intakeKcal)} {kcal}</dd>
-		{#if record.expenditureKcal !== null}
-			<dt>{t.m.day.burned}</dt>
-			<dd>
-				{t.num(record.expenditureKcal)}
-				{kcal}
-				{#if record.expenditureSource === 'average'}
-					<small>{t.m.day.estimated}</small>
-				{/if}
-			</dd>
-		{/if}
-		{#if record.deficitKcal !== null}
-			<dt>{record.deficitKcal >= 0 ? t.m.day.deficit : t.m.day.surplus}</dt>
-			<dd
-				class="strong"
-				style:color={STATUS_COLOR[deficitStatus(record.deficitKcal, targets.greenDayKcal)]}
-			>
-				{t.num(Math.abs(record.deficitKcal))}
-				{kcal}
-			</dd>
-		{/if}
-		{#each [{ label: t.m.day.protein, value: record.proteinG, target: targets.proteinG }, { label: t.m.day.fiber, value: record.fiberG, target: targets.fiberG }] as row (row.label)}
-			{#if row.value !== null}
-				<dt>{row.label}</dt>
-				<dd style:color={STATUS_COLOR[nutrientStatus(row.value, row.target)]}>
-					{t.m.day.ofTarget(t.num(row.value), t.num(row.target), t.m.units.g)}
+		{#if energy}
+			<dt>{t.m.day.eaten}</dt>
+			<dd>{t.num(record.intakeKcal)} {kcal}</dd>
+			{#if record.expenditureKcal !== null}
+				<dt>{t.m.day.burned}</dt>
+				<dd>
+					{t.num(record.expenditureKcal)}
+					{kcal}
+					{#if record.expenditureSource === 'average'}
+						<small>{t.m.day.estimated}</small>
+					{/if}
 				</dd>
 			{/if}
-		{/each}
+			{#if record.deficitKcal !== null}
+				<dt>{record.deficitKcal >= 0 ? t.m.day.deficit : t.m.day.surplus}</dt>
+				<dd
+					class="strong"
+					style:color={STATUS_COLOR[deficitStatus(record.deficitKcal, targets.greenDayKcal)]}
+				>
+					{t.num(Math.abs(record.deficitKcal))}
+					{kcal}
+				</dd>
+			{/if}
+		{/if}
+		{#if nutrients}
+			{#each [{ label: t.m.day.protein, value: record.proteinG, target: targets.proteinG }, { label: t.m.day.fiber, value: record.fiberG, target: targets.fiberG }] as row (row.label)}
+				{#if row.value !== null}
+					<dt>{row.label}</dt>
+					<dd style:color={STATUS_COLOR[nutrientStatus(row.value, row.target)]}>
+						{t.m.day.ofTarget(t.num(row.value), t.num(row.target), t.m.units.g)}
+					</dd>
+				{/if}
+			{/each}
+		{/if}
 	</dl>
 {/if}
 

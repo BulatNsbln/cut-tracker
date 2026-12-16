@@ -2,7 +2,7 @@
 	import { useI18n } from '#shared/lib/i18n';
 	import { Square } from '#shared/ui/square';
 	import { STATUS_COLOR } from '../lib/status';
-	import { useDaySelection } from '../model/selection.svelte';
+	import { useDaySelection, type DayFactsKind } from '../model/selection.svelte';
 	import type { DeficitStatus, NutrientStatus } from '../model/types';
 
 	interface Props {
@@ -12,9 +12,11 @@
 		future?: boolean;
 		size?: number | string;
 		today?: boolean;
+		/** Which of the day's numbers the hover card shows. */
+		facts?: DayFactsKind;
 	}
 
-	let { status, date, future = false, size = 12, today = false }: Props = $props();
+	let { status, date, future = false, size = 12, today = false, facts = 'all' }: Props = $props();
 	const selection = useDaySelection();
 	const i18n = useI18n();
 	const t = $derived(i18n());
@@ -30,9 +32,9 @@
 		class:fill={size === '100%'}
 		aria-label={t.date(date, 'weekday')}
 		aria-pressed={selected}
-		onmouseenter={(e) => selection.hover(date, e.currentTarget)}
+		onmouseenter={(e) => selection.hover(date, e.currentTarget, facts)}
 		onmouseleave={() => selection.leave(date)}
-		onfocus={(e) => selection.hover(date, e.currentTarget)}
+		onfocus={(e) => selection.hover(date, e.currentTarget, facts)}
 		onblur={() => selection.leave(date)}
 		onclick={() => selection.toggle(date)}
 	>

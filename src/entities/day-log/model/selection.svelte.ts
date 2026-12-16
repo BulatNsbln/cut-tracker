@@ -1,6 +1,9 @@
 import { getContext, setContext } from 'svelte';
 import type { DayRecord } from './types';
 
+/** Which numbers a day's tooltip shows: each block only shows what it is about. */
+export type DayFactsKind = 'all' | 'energy' | 'nutrients';
+
 export interface DayTargets {
 	proteinG: number;
 	fiberG: number;
@@ -17,7 +20,7 @@ interface Source {
  * so a click in the calendar switches the protein and fibre rows to that day.
  */
 export class DaySelection {
-	hovered = $state<{ date: string; anchor: HTMLElement } | null>(null);
+	hovered = $state<{ date: string; anchor: HTMLElement; facts: DayFactsKind } | null>(null);
 	selected = $state<string | null>(null);
 	readonly #source: () => Source;
 
@@ -37,8 +40,8 @@ export class DaySelection {
 		return this.#byDate[date] ?? null;
 	}
 
-	hover(date: string, anchor: HTMLElement): void {
-		this.hovered = { date, anchor };
+	hover(date: string, anchor: HTMLElement, facts: DayFactsKind = 'all'): void {
+		this.hovered = { date, anchor, facts };
 	}
 
 	leave(date: string): void {

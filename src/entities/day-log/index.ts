@@ -15,6 +15,7 @@ export {
 	DaySelection,
 	provideDaySelection,
 	useDaySelection,
+	type DayFactsKind,
 	type DayTargets
 } from './model/selection.svelte';
 export { default as DayDetails } from './ui/DayDetails.svelte';

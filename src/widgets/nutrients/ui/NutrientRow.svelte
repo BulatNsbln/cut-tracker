@@ -55,7 +55,7 @@
 	<ol class="days">
 		{#each series.days as day (day.date)}
 			<li>
-				<DaySquare status={day.status} size="100%" date={day.date} />
+				<DaySquare status={day.status} size="100%" date={day.date} facts="nutrients" />
 			</li>
 		{/each}
 	</ol>

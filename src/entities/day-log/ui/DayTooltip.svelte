@@ -40,7 +40,11 @@
 		style:top="{pos?.top ?? -9999}px"
 	>
 		<p class="date">{t.date(date, 'weekday')}</p>
-		<DayFacts record={selection.record(date)} targets={selection.targets} />
+		<DayFacts
+			record={selection.record(date)}
+			targets={selection.targets}
+			show={selection.hovered.facts}
+		/>
 	</div>
 {/if}
 
