@@ -12,7 +12,7 @@
 		greenDays,
 		nearestIndex,
 		PERIODS,
-		runs,
+		known,
 		type Period
 	} from '../model/energy';
 
@@ -65,9 +65,8 @@
 	const tickX = (date: string) => XD(diffDays(win.from, date));
 	const anchor = (x: number) => (x < pad.l + 24 ? 'start' : x > w - pad.r - 24 ? 'end' : 'middle');
 
-	const lineRuns = $derived(runs(points.map((p) => p.deficit)));
-	const path = (start: number, values: number[]) =>
-		values.map((v, j) => `${X(start + j).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+	// The line runs straight over days without data; only the hover shows that a day is empty.
+	const deficitLine = $derived(known(points.map((p) => p.deficit)));
 	// The area between the line and zero: green above, orange below.
 	const bands = $derived(
 		deficitBands(
@@ -196,13 +195,14 @@
 			<line x1={pad.l} x2={w - pad.r} y1={Y(0)} y2={Y(0)} class="zero" />
 			<line x1={pad.l} x2={w - pad.r} y1={Y(greenDayKcal)} y2={Y(greenDayKcal)} class="target" />
 
-			{#each lineRuns as run (run.start)}
-				{#if run.values.length > 1}
-					<polyline points={path(run.start, run.values)} class="line" />
-				{:else}
-					<circle cx={X(run.start)} cy={Y(run.values[0])} r="2.5" class="dot" />
-				{/if}
-			{/each}
+			{#if deficitLine.length > 1}
+				<polyline
+					points={deficitLine.map(([i, v]) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')}
+					class="line"
+				/>
+			{:else if deficitLine.length === 1}
+				<circle cx={X(deficitLine[0][0])} cy={Y(deficitLine[0][1])} r="2.5" class="dot" />
+			{/if}
 
 			{#if active !== null && point}
 				<line

@@ -6,6 +6,7 @@ import {
 	dateTicks,
 	deficitDomain,
 	greenDays,
+	known,
 	nearestIndex,
 	deficitBands,
 	energyWindow,
@@ -186,15 +187,38 @@ describe('deficitBands', () => {
 		expect(bands[1].points).toContainEqual([0.5, 2200]);
 	});
 
-	it('leaves a gap around a missing day', () => {
+	it('runs straight over a missing day', () => {
 		const bands = deficitBands([
 			{ eaten: 1800, burned: 2500 },
-			{ eaten: 1800, burned: 2500 },
 			{ eaten: null, burned: 2500 },
-			{ eaten: 1800, burned: 2500 },
-			{ eaten: 1800, burned: 2500 }
+			{ eaten: 2000, burned: 2600 }
 		]);
-		expect(bands).toHaveLength(2);
+		expect(bands).toHaveLength(1);
+		expect(bands[0].points).toEqual([
+			[0, 2500],
+			[2, 2600],
+			[2, 2000],
+			[0, 1800]
+		]);
+	});
+
+	it('finds the crossing inside a gap', () => {
+		const bands = deficitBands([
+			{ eaten: 2000, burned: 2400 },
+			{ eaten: null, burned: null },
+			{ eaten: 2400, burned: 2000 }
+		]);
+		expect(bands[0].points).toContainEqual([1, 2200]);
+	});
+});
+
+describe('known', () => {
+	it('keeps known values with their positions', () => {
+		expect(known([1, null, null, 4, 5])).toEqual([
+			[0, 1],
+			[3, 4],
+			[4, 5]
+		]);
 	});
 });
 

@@ -167,6 +167,15 @@ export function runs(values: (number | null)[]): { start: number; values: number
 	return out;
 }
 
+/** Known values with their positions, so a line can run straight over days without data. */
+export function known(values: (number | null)[]): [number, number][] {
+	const out: [number, number][] = [];
+	values.forEach((v, i) => {
+		if (v !== null) out.push([i, v]);
+	});
+	return out;
+}
+
 export type BandKind = 'deficit' | 'surplus';
 
 /** A shape between the two lines, in data coordinates: x is the day index, y is kcal. */
@@ -177,9 +186,13 @@ export interface Band {
 
 /**
  * The area between burned and eaten, split where the lines cross: green where you burned
- * more than you ate, orange where you ate more. Days missing either number leave a gap.
+ * more than you ate, orange where you ate more. Days missing either number are skipped, so the
+ * area runs straight from one known day to the next, like the lines.
  */
 export function deficitBands(points: Pick<EnergyPoint, 'eaten' | 'burned'>[]): Band[] {
+	const full = points.flatMap((p, i) =>
+		p.eaten !== null && p.burned !== null ? [{ i, eaten: p.eaten, burned: p.burned }] : []
+	);
 	const bands: Band[] = [];
 	let top: [number, number][] = [];
 	let bottom: [number, number][] = [];
@@ -192,43 +205,39 @@ export function deficitBands(points: Pick<EnergyPoint, 'eaten' | 'burned'>[]): B
 		kind = null;
 	};
 
-	for (let i = 0; i + 1 < points.length; i++) {
-		const a = points[i];
-		const b = points[i + 1];
-		if (a.eaten === null || a.burned === null || b.eaten === null || b.burned === null) {
-			close();
-			continue;
-		}
+	for (let k = 0; k + 1 < full.length; k++) {
+		const a = full[k];
+		const b = full[k + 1];
 		const d0 = a.burned - a.eaten;
 		const d1 = b.burned - b.eaten;
 		if (d0 * d1 < 0) {
 			// The lines cross between the two days.
 			const t = d0 / (d0 - d1);
-			const cross: [number, number] = [i + t, a.eaten + t * (b.eaten - a.eaten)];
+			const cross: [number, number] = [a.i + t * (b.i - a.i), a.eaten + t * (b.eaten - a.eaten)];
 			const firstKind: BandKind = d0 > 0 ? 'deficit' : 'surplus';
 			if (kind !== firstKind) {
 				close();
 				kind = firstKind;
-				top.push([i, a.burned]);
-				bottom.push([i, a.eaten]);
+				top.push([a.i, a.burned]);
+				bottom.push([a.i, a.eaten]);
 			}
 			top.push(cross);
 			bottom.push(cross);
 			close();
 			kind = d1 > 0 ? 'deficit' : 'surplus';
-			top.push(cross, [i + 1, b.burned]);
-			bottom.push(cross, [i + 1, b.eaten]);
+			top.push(cross, [b.i, b.burned]);
+			bottom.push(cross, [b.i, b.eaten]);
 			continue;
 		}
-		const k: BandKind = d0 + d1 >= 0 ? 'deficit' : 'surplus';
-		if (kind !== k) {
+		const next: BandKind = d0 + d1 >= 0 ? 'deficit' : 'surplus';
+		if (kind !== next) {
 			close();
-			kind = k;
-			top.push([i, a.burned]);
-			bottom.push([i, a.eaten]);
+			kind = next;
+			top.push([a.i, a.burned]);
+			bottom.push([a.i, a.eaten]);
 		}
-		top.push([i + 1, b.burned]);
-		bottom.push([i + 1, b.eaten]);
+		top.push([b.i, b.burned]);
+		bottom.push([b.i, b.eaten]);
 	}
 	close();
 	return bands;

@@ -11,6 +11,7 @@
 		kcalDomain,
 		nearestIndex,
 		PERIODS,
+		known,
 		runs,
 		type Period
 	} from '../model/energy';
@@ -65,8 +66,11 @@
 	const path = (start: number, values: number[]) =>
 		values.map((v, j) => `${X(start + j).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
 
-	const eatenRuns = $derived(runs(points.map((p) => p.eaten)));
-	const burnedAll = $derived(runs(points.map((p) => p.burned)));
+	// Lines run straight over days without data; only the hover shows that a day is empty.
+	const line = (pts: [number, number][]) =>
+		pts.map(([i, v]) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+	const eatenLine = $derived(known(points.map((p) => p.eaten)));
+	const burnedLine = $derived(known(points.map((p) => p.burned)));
 	const burnedMeasured = $derived(runs(points.map((p) => (p.burnedEstimated ? null : p.burned))));
 	const bands = $derived(
 		deficitBands(points).map((b) => ({
@@ -106,20 +110,23 @@
 		e.preventDefault();
 	}
 
+	// A day without food shows no numbers at all, not even the estimated burn.
 	const shown = $derived(
-		point
-			? {
-					eaten: point.eaten,
-					burned: point.burned,
-					estimated: point.burnedEstimated,
-					deficit: point.deficit
-				}
-			: {
-					eaten: win.summary.eaten,
-					burned: win.summary.burned,
-					estimated: false,
-					deficit: win.summary.deficit
-				}
+		point?.eaten === null
+			? { eaten: null, burned: null, estimated: false, deficit: null }
+			: point
+				? {
+						eaten: point.eaten,
+						burned: point.burned,
+						estimated: point.burnedEstimated,
+						deficit: point.deficit
+					}
+				: {
+						eaten: win.summary.eaten,
+						burned: win.summary.burned,
+						estimated: false,
+						deficit: win.summary.deficit
+					}
 	);
 	const deficitColor = $derived(
 		shown.deficit === null
@@ -221,9 +228,9 @@
 				<polygon points={band.points} class="band {band.kind}" />
 			{/each}
 
-			{#each burnedAll as run (run.start)}
-				<polyline points={path(run.start, run.values)} class="line burned estimated" />
-			{/each}
+			{#if burnedLine.length > 1}
+				<polyline points={line(burnedLine)} class="line burned estimated" />
+			{/if}
 			{#each burnedMeasured as run (run.start)}
 				{#if run.values.length > 1}
 					<polyline points={path(run.start, run.values)} class="line burned" />
@@ -231,13 +238,11 @@
 					<circle cx={X(run.start)} cy={Y(run.values[0])} r="2.5" class="dot burned-dot" />
 				{/if}
 			{/each}
-			{#each eatenRuns as run (run.start)}
-				{#if run.values.length > 1}
-					<polyline points={path(run.start, run.values)} class="line eaten" />
-				{:else}
-					<circle cx={X(run.start)} cy={Y(run.values[0])} r="2.5" class="dot eaten-dot" />
-				{/if}
-			{/each}
+			{#if eatenLine.length > 1}
+				<polyline points={line(eatenLine)} class="line eaten" />
+			{:else if eatenLine.length === 1}
+				<circle cx={X(eatenLine[0][0])} cy={Y(eatenLine[0][1])} r="2.5" class="dot eaten-dot" />
+			{/if}
 
 			{#if active !== null && point}
 				<line
@@ -248,7 +253,7 @@
 					class="cursor"
 					class:pinned={hover === null}
 				/>
-				{#if point.burned !== null}
+				{#if point.burned !== null && point.eaten !== null}
 					<circle cx={X(active)} cy={Y(point.burned)} r="4.5" class="knob burned-knob" />
 				{/if}
 				{#if point.eaten !== null}
