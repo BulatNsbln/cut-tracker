@@ -109,7 +109,7 @@
 	}
 
 	const value = $derived(point ? point.deficit : win.summary.deficit);
-	const color = $derived(
+	const valueColor = $derived(
 		value === null ? null : STATUS_COLOR[deficitStatus(Math.round(value), greenDayKcal)]
 	);
 </script>
@@ -120,7 +120,7 @@
 			<p class="label">
 				{value !== null && value < 0 ? t.m.energy.surplus : t.m.energy.deficit}
 			</p>
-			<p class="value" style:color>
+			<p class="value" style:color={valueColor}>
 				{value === null ? '—' : t.num(Math.abs(value))}
 				<small>{t.m.units.kcal}</small>
 			</p>
