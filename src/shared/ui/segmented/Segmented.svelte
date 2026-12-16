@@ -9,12 +9,14 @@
 		options: Option[];
 		value: T;
 		label?: string;
+		/** `small` is the compact pill row used above charts. */
+		size?: 'regular' | 'small';
 	}
 
-	let { name, options, value = $bindable(), label }: Props = $props();
+	let { name, options, value = $bindable(), label, size = 'regular' }: Props = $props();
 </script>
 
-<fieldset class="segmented">
+<fieldset class="segmented" class:small={size === 'small'}>
 	{#if label}<legend class="visually-hidden">{label}</legend>{/if}
 	{#each options as option (option.value)}
 		<label class:selected={value === option.value}>
@@ -44,6 +46,19 @@
 		font-weight: 600;
 		color: var(--ink-2);
 		cursor: pointer;
+	}
+
+	.small {
+		gap: 2px;
+		padding: 3px;
+		border-radius: 10px;
+	}
+
+	.small label {
+		padding: 5px 8px;
+		border-radius: 7px;
+		font-size: 12px;
+		white-space: nowrap;
 	}
 
 	label.selected {

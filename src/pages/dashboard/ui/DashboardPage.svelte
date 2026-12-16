@@ -4,6 +4,7 @@
 	import { CumulativeDeficit } from '#widgets/cumulative-deficit';
 	import { DeficitCalendar } from '#widgets/deficit-calendar';
 	import { DeficitStreak } from '#widgets/deficit-streak';
+	import { DeficitChart, EnergyChart } from '#widgets/energy-chart';
 	import { GoalProgress } from '#widgets/goal-progress';
 	import { Nutrients } from '#widgets/nutrients';
 	import { RecentWeeks } from '#widgets/recent-weeks';
@@ -59,6 +60,12 @@
 			formResult={weighInResult}
 		/>
 	</div>
+	<div class="area-energy">
+		<EnergyChart days={d.days} asOf={d.asOf} greenDayKcal={d.targets.greenDayKcal} />
+	</div>
+	<div class="area-deficit">
+		<DeficitChart days={d.days} asOf={d.asOf} greenDayKcal={d.targets.greenDayKcal} />
+	</div>
 	<div class="area-calendar">
 		<DeficitCalendar months={d.calendar} greenDayKcal={d.targets.greenDayKcal} />
 	</div>
@@ -80,6 +87,8 @@
 			'streak'
 			'nutrients'
 			'weight'
+			'energy'
+			'deficit'
 			'calendar'
 			'fat'
 			'weeks';
@@ -97,6 +106,12 @@
 	}
 	.area-weight {
 		grid-area: weight;
+	}
+	.area-energy {
+		grid-area: energy;
+	}
+	.area-deficit {
+		grid-area: deficit;
 	}
 	.area-calendar {
 		grid-area: calendar;
@@ -125,6 +140,8 @@
 				'progress progress'
 				'weight streak'
 				'weight fat'
+				'energy energy'
+				'deficit deficit'
 				'calendar weeks'
 				'nutrients nutrients';
 		}

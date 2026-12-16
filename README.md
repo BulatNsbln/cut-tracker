@@ -9,6 +9,8 @@ The site runs on your own computer and reads plain files from the `data/` folder
 - **Path to the goal:** kilograms lost, progress against the plan, the next milestone and a forecast at your current pace.
 - **Deficit streak:** days in a row with a deficit. One slip a week is forgiven, so a single bad day does not wipe out a month.
 - **Weight and plan:** a daily weight estimate. Each weigh-in resets the line, and between weigh-ins it moves by the logged deficit (7,700 kcal per kg), so it works with a scale you use every few months.
+- **Eaten and burned:** a stock-style chart with one line for calories eaten and one for calories burned, the gap shaded green for a deficit and orange for a surplus. Switch between a week, a month, 3 months, 6 months and a year; 6 months and a year show one point per week. Move along the chart to read any day, click to pin it.
+- **Deficit level:** one line for the daily deficit (burned minus eaten) around zero, with the green-day line for reference and the same period switch.
 - **Deficit by day:** a calendar of months, one square per day.
 - **Protein and fibre:** how often you hit your daily targets over the last four weeks.
 - **Total deficit** and **recent weeks**.

@@ -107,6 +107,30 @@ export const en = {
 		note: 'The deficit adds up even in weeks when the scale stands still.',
 		scale: (delta: S, date: S) => `Weigh-ins show ${delta} kg since ${date}.`
 	},
+	energy: {
+		title: 'Eaten and burned',
+		period: 'Period',
+		periods: { '1w': '1W', '1m': '1M', '3m': '3M', '6m': '6M', '1y': '1Y' },
+		average: 'average a day',
+		range: (from: S, to: S) => `${from} – ${to}`,
+		logged: (n: number, total: number) => `${n} of ${total} days logged`,
+		noFood: 'no food logged',
+		eaten: 'eaten',
+		burned: 'burned',
+		estimate: 'burned, 14-day average',
+		deficit: 'deficit',
+		surplus: 'surplus',
+		weekly: 'one point a week',
+		weekAverage: 'average a day that week',
+		hint: 'Move along the chart to see a day. Click to pin it.',
+		empty: 'No days logged in this period'
+	},
+	deficitLevel: {
+		title: 'Deficit level',
+		line: 'burned minus eaten',
+		target: (n: S) => `green day, ${n}+`,
+		greenDays: (green: number, known: number, n: S) => `${green} of ${known} days at ${n}+`
+	},
 	weeks: {
 		title: 'Recent weeks',
 		perDay: 'deficit per day'
@@ -304,6 +328,32 @@ export const ru: Messages = {
 		fat: (kg) => `≈ ${kg} кг жира`,
 		note: 'Дефицит копится, даже когда весы неделю стоят на месте.',
 		scale: (delta, date) => `По взвешиваниям ${delta} кг с ${date}.`
+	},
+	energy: {
+		title: 'Съедено и потрачено',
+		period: 'Период',
+		periods: { '1w': 'Неделя', '1m': 'Месяц', '3m': '3 мес', '6m': '6 мес', '1y': 'Год' },
+		average: 'в среднем за день',
+		range: (from, to) => `${from} – ${to}`,
+		logged: (n, total) =>
+			`записи за ${n} из ${total} ${total % 10 === 1 && total % 100 !== 11 ? 'дня' : 'дней'}`,
+		noFood: 'еда не записана',
+		eaten: 'съедено',
+		burned: 'потрачено',
+		estimate: 'потрачено, среднее за 14 дней',
+		deficit: 'дефицит',
+		surplus: 'перебор',
+		weekly: 'точка за неделю',
+		weekAverage: 'в среднем за день этой недели',
+		hint: 'Веди по графику, чтобы увидеть день. Нажми, чтобы закрепить его.',
+		empty: 'За этот период записей нет'
+	},
+	deficitLevel: {
+		title: 'Уровень дефицита',
+		line: 'потрачено минус съедено',
+		target: (n) => `зелёный день, от ${n}`,
+		greenDays: (green, known, n) =>
+			`от ${n} ккал: ${green} из ${known} ${known % 10 === 1 && known % 100 !== 11 ? 'дня' : 'дней'}`
 	},
 	weeks: {
 		title: 'Последние недели',

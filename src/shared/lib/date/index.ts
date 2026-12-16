@@ -26,6 +26,16 @@ export function addDays(iso: IsoDate, days: number): IsoDate {
 	return toIso(d);
 }
 
+/** Same day `months` later or earlier; the 31st of a shorter month becomes its last day. */
+export function addMonths(iso: IsoDate, months: number): IsoDate {
+	const [y, m, d] = iso.split('-').map(Number);
+	const index = y * 12 + (m - 1) + months;
+	const year = Math.floor(index / 12);
+	const month = (index % 12) + 1;
+	const day = Math.min(d, daysInMonth(year, month));
+	return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
 export function diffDays(from: IsoDate, to: IsoDate): number {
 	return Math.round((fromIso(to).getTime() - fromIso(from).getTime()) / DAY_MS);
 }
