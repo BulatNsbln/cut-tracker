@@ -62,7 +62,8 @@
 	}
 
 	label.selected {
-		background: #2c313b;
+		background: var(--selected);
+		box-shadow: 0 1px 2px var(--shadow);
 		color: var(--ink);
 	}
 

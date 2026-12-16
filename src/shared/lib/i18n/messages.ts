@@ -197,6 +197,13 @@ export const en = {
 			en: 'English',
 			ru: 'Русский',
 			save: 'Apply'
+		},
+		theme: {
+			title: 'Theme',
+			system: 'System',
+			light: 'Light',
+			dark: 'Dark',
+			save: 'Apply'
 		}
 	},
 	welcome: {
@@ -420,6 +427,13 @@ export const ru: Messages = {
 			auto: 'Как в системе',
 			en: 'English',
 			ru: 'Русский',
+			save: 'Применить'
+		},
+		theme: {
+			title: 'Тема',
+			system: 'Как в системе',
+			light: 'Светлая',
+			dark: 'Тёмная',
 			save: 'Применить'
 		}
 	},

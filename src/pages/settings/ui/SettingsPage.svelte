@@ -3,8 +3,10 @@
 	import { GoalForm, type GoalErrors } from '#features/set-goal';
 	import { TargetsForm, type TargetErrors } from '#features/set-targets';
 	import { LocaleForm } from '#features/switch-locale';
+	import { ThemeForm } from '#features/switch-theme';
 	import { useI18n } from '#shared/lib/i18n';
 	import { Card } from '#shared/ui/card';
+	import type { Theme } from '#shared/lib/theme';
 
 	interface FolderInfo {
 		count: number;
@@ -13,6 +15,7 @@
 
 	interface Props {
 		settings: Settings;
+		theme: Theme;
 		goal: Goal;
 		currentKg: number;
 		today: string;
@@ -114,6 +117,10 @@
 
 	<Card title={t.m.settings.language.title}>
 		<LocaleForm value={p.settings.locale} />
+	</Card>
+
+	<Card title={t.m.settings.theme.title}>
+		<ThemeForm value={p.theme} />
 	</Card>
 </div>
 

@@ -43,7 +43,7 @@
 	}
 
 	a[aria-current='page'] {
-		color: var(--bg);
+		color: var(--on-accent);
 		background: var(--good);
 	}
 

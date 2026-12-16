@@ -38,7 +38,7 @@
 		display: flex;
 		align-items: center;
 		background: var(--field);
-		border: 1px solid #2c313b;
+		border: 1px solid var(--border);
 		border-radius: 12px;
 		padding: 0 14px;
 	}

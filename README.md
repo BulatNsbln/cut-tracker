@@ -14,10 +14,12 @@ The site runs on your own computer and reads plain files from the `data/` folder
 - **Deficit by day:** a calendar of months, one square per day.
 - **Protein and fibre:** how often you hit your daily targets over the last four weeks.
 - **Total deficit** and **recent weeks**.
-- **Settings:** goal by date or by pace (with a 0.5–1% of body weight per week "green zone"), daily targets, data folder and language.
+- **Settings:** goal by date or by pace (with a 0.5–1% of body weight per week "green zone"), daily targets, data folder, language and theme.
 - **First launch:** a three-step setup when there is no `settings.json` yet.
 
 The interface is in English, or in Russian when the browser asks for Russian. You can pin a language in Settings.
+
+The site is light or dark to match the system. Settings can pin either one; the choice is kept in a cookie, so each device remembers its own.
 
 ## Quick start
 
@@ -123,7 +125,7 @@ src/
 ├── app/         global styles, favicon
 ├── pages/       dashboard, settings, welcome (UI + server load/actions)
 ├── widgets/     dashboard cards: goal progress, streak, weight chart, calendar…
-├── features/    log a weigh-in, set a goal, set targets, switch language
+├── features/    log a weigh-in, set a goal, set targets, switch language, switch theme
 ├── entities/    profile (settings, goals, targets), day-log (food + health), weigh-in
 └── shared/      date and number helpers, i18n, data-folder access, UI kit
 ```

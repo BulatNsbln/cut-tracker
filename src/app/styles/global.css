@@ -1,23 +1,34 @@
 :root {
-	color-scheme: dark;
-	--bg: #0e1014;
-	--card: #171a21;
-	--field: #1f232b;
-	--ink: #eceef1;
-	--ink-2: #a2a8b1;
-	--ink-3: #6b717b;
-	--line: #262a33;
-	--good: #3ddc84;
-	--near: #f2c94c;
-	--over: #ff8a5c;
-	--plan: #7d8591;
-	--trend: #4cc27a;
-	--dot: #c9ced6;
-	--future: #191c22;
-	--spare: #7cc4ff;
-	--own: #b69cff;
-	--eaten: #7cc4ff;
-	--burned: #f0a35e;
+	/* Light or dark follows the system; `data-theme` on <html> pins one of them. */
+	color-scheme: light dark;
+	--bg: light-dark(#f3f4f6, #0e1014);
+	--card: light-dark(#ffffff, #171a21);
+	--field: light-dark(#eceef2, #1f232b);
+	--ink: light-dark(#15181d, #eceef1);
+	--ink-2: light-dark(#545b66, #a2a8b1);
+	--ink-3: light-dark(#8b919b, #6b717b);
+	--line: light-dark(#e2e5ea, #262a33);
+	--border: light-dark(#d3d7de, #2c313b);
+	--track: light-dark(#c9ced6, #3a3f49);
+	--selected: light-dark(#ffffff, #2c313b);
+	--good: light-dark(#17904d, #3ddc84);
+	--near: light-dark(#b98900, #f2c94c);
+	--over: light-dark(#e2622c, #ff8a5c);
+	--plan: light-dark(#8a919c, #7d8591);
+	--trend: light-dark(#1f9655, #4cc27a);
+	--dot: light-dark(#4d545e, #c9ced6);
+	--future: light-dark(#eceef1, #191c22);
+	--spare: light-dark(#2b86d4, #7cc4ff);
+	--own: light-dark(#7a58d6, #b69cff);
+	--eaten: light-dark(#2b86d4, #7cc4ff);
+	--burned: light-dark(#dd7417, #f0a35e);
+	--behind: light-dark(#a8770f, #e0b25b);
+	--good-soft: light-dark(#e2f4e9, #15271c);
+	--over-soft: light-dark(#fbe7dd, #2b1d17);
+	--range-good: light-dark(#b5e2c6, #22593a);
+	--range-over: light-dark(#f3c7b2, #5a3a2a);
+	--on-accent: light-dark(#ffffff, #0e1014);
+	--shadow: light-dark(rgb(20 28 40 / 16%), rgb(0 0 0 / 45%));
 	--radius: 18px;
 	--gap: 14px;
 	font-family:
@@ -28,6 +39,14 @@
 		Roboto,
 		sans-serif;
 	font-feature-settings: 'tnum' 1;
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
 }
 
 * {

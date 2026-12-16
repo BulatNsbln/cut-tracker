@@ -132,7 +132,7 @@
 	}
 
 	.chip.behind {
-		color: #e0b25b;
+		color: var(--behind);
 	}
 
 	.bar {

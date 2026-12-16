@@ -212,9 +212,9 @@
 		border-radius: 4px;
 		background: linear-gradient(
 			to right,
-			#2c313b 0 var(--g0),
-			#22593a var(--g0) var(--g1),
-			#5a3a2a var(--g1) 100%
+			var(--track) 0 var(--g0),
+			var(--range-good) var(--g0) var(--g1),
+			var(--range-over) var(--g1) 100%
 		);
 		margin: 10px 0;
 	}
@@ -225,6 +225,7 @@
 		height: 22px;
 		border-radius: 50%;
 		background: #fff;
+		box-shadow: 0 1px 3px var(--shadow);
 		cursor: pointer;
 	}
 
@@ -234,6 +235,7 @@
 		border: 0;
 		border-radius: 50%;
 		background: #fff;
+		box-shadow: 0 1px 3px var(--shadow);
 	}
 
 	.ticks {

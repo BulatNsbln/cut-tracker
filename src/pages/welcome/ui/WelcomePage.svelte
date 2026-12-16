@@ -292,7 +292,7 @@
 		gap: 4px;
 		padding: 12px 14px;
 		border-radius: 12px;
-		background: #15271c;
+		background: var(--good-soft);
 		font-size: 13px;
 	}
 
@@ -302,7 +302,7 @@
 	}
 
 	.summary.fast {
-		background: #2b1d17;
+		background: var(--over-soft);
 	}
 
 	.summary.fast strong {

@@ -8,6 +8,7 @@ import { readWeighIns } from '#entities/weigh-in/server';
 import { currentWeight, saveGoal } from '#features/set-goal/server';
 import { saveTargets } from '#features/set-targets/server';
 import { setLocale } from '#features/switch-locale/server';
+import { setTheme } from '#features/switch-theme/server';
 
 export async function loadSettings() {
 	const settings = await readSettings();
@@ -45,4 +46,4 @@ export async function loadSettings() {
 	};
 }
 
-export const settingsActions = { saveGoal, saveTargets, setLocale };
+export const settingsActions = { saveGoal, saveTargets, setLocale, setTheme };

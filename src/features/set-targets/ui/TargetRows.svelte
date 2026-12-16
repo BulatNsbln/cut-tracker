@@ -124,7 +124,7 @@
 		align-items: baseline;
 		gap: 4px;
 		background: var(--field);
-		border: 1px solid #2c313b;
+		border: 1px solid var(--border);
 		border-radius: 10px;
 		padding: 8px 10px;
 		font-size: 12px;

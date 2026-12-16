@@ -30,7 +30,7 @@
 		width: 44px;
 		height: 26px;
 		border-radius: 13px;
-		background: #3a3f49;
+		background: var(--track);
 		position: relative;
 		transition: background 0.15s;
 	}
@@ -44,6 +44,7 @@
 		height: 20px;
 		border-radius: 50%;
 		background: #fff;
+		box-shadow: 0 1px 3px var(--shadow);
 		transition: transform 0.15s;
 	}
 

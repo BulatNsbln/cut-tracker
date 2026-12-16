@@ -59,7 +59,7 @@
 		border-radius: 12px;
 		background: var(--field);
 		border: 1px solid var(--line);
-		box-shadow: 0 10px 30px rgb(0 0 0 / 45%);
+		box-shadow: 0 10px 30px var(--shadow);
 		pointer-events: none;
 	}
 

@@ -26,7 +26,7 @@
 
 	.primary {
 		background: var(--good);
-		color: #0e1014;
+		color: var(--on-accent);
 	}
 
 	.secondary {
